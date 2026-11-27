@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة بحثية - التكليف النهائي</title>
+    <!-- ربط ملف التنسيق الخارجي -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- رأس الصفحة -->
+    <header class="main-header">
+        <h1>عنوان البحث العلمي الخاص بك</h1>
+        <p class="subtitle">إعداد الطالب/ة: [اكتب اسمك هنا] | إشراف: د/ مها زغلول</p>
+        
+        <!-- أزرار التفاعل (JavaScript) -->
+        <div class="interactive-controls">
+            <button id="welcomeBtn" class="btn primary-btn">اضغط للترحيب 👋</button>
+            <button id="themeBtn" class="btn secondary-btn">تبديل الوضع الليلي 🌙</button>
+        </div>
+        
+        <!-- مكان عرض رسالة الترحيب التفاعلية -->
+        <div id="welcomeMessage" class="welcome-box hidden"></div>
+    </header>
+
+    <!-- المحتوى الرئيسي للصفحة -->
+    <main class="container">
+        
+        <!-- القسم الأول: مقدمة البحث -->
+        <section class="card">
+            <h2>مقدمة البحث</h2>
+            <p>
+                هنا تكتب مقدمة بحثك العلمي. تم تنسيق هذه الفقرة باستخدام مسافات مريحة للعين وتباعد أسطر واضح لتسهيل القراءة، مع اختيار ألوان متناسقة تضمن وضوح التباين بين النص والخلفية.
+            </p>
+        </section>
+
+        <!-- القسم الثاني: محاور الدراسة والصورة -->
+        <section class="card">
+            <h2>محاور الدراسة الأساسية</h2>
+            <p>
+                يمكنك هنا استعراض النقاط الرئيسية التي يرتكز عليها موضوع البحث، مع إرفاق صورة توضيحية متجاوبة مع مختلف أحجام الشاشات:
+            </p>
+            <ul>
+                <li><strong>المحور الأول:</strong> شرح مختصر للمحور الأول وأهميته في البحث.</li>
+                <li><strong>المحور الثاني:</strong> تحليل البيانات أو المفاهيم الأساسية المرتبطة بالموضوع.</li>
+                <li><strong>المحور الثالث:</strong> النتائج والتوصيات المستخلصة من الدراسة.</li>
+            </ul>
+            
+            <!-- صورة توضيحية (تأكد من وضع صورة باسم research.jpg في نفس المجلد أو تغيير المسار) -->
+            <div class="image-wrapper">
+                <img src="https://via.placeholder.com/800x400/2c3e50/ffffff?text=صورة+توضيحية+للبحث" alt="صورة توضيحية لموضوع البحث">
+                <span class="caption">شكل (1): رسم توضيحي لمحاور الدراسة</span>
+            </div>
+        </section>
+
+        <!-- القسم الثالث: جدول البيانات (مع زر إظهار/إخفاء تفاعلي إضافي) -->
+        <section class="card">
+            <div class="section-header">
+                <h2>نتائج ومقارنات البحث</h2>
+                <button id="toggleTableBtn" class="btn small-btn">إخفاء / إظهار الجدول</button>
+            </div>
+            
+            <div id="tableContainer">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المعيار</th>
+                            <th>البيانات الأولية</th>
+                            <th>النتائج النهائية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>نسبة الاستجابة</td>
+                            <td>65%</td>
+                            <td>92%</td>
+                        </tr>
+                        <tr>
+                            <td>معدل الدقة</td>
+                            <td>78%</td>
+                            <td>95%</td>
+                        </tr>
+                        <tr>
+                            <td>تقييم الجودة</td>
+                            <td>جيد</td>
+                            <td>ممتاز</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 - تم التصميم والتطوير للتكليف النهائي</p>
+    </footer>
+
+    <!-- كود JavaScript للتفاعل والحيوية -->
+    <script>
+        // 1. زر رسالة الترحيب
+        const welcomeBtn = document.getElementById('welcomeBtn');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+
+        welcomeBtn.addEventListener('click', function() {
+            welcomeMessage.textContent = "أهلاً ومرحباً بك في صفحتي البحثية! نتمنى لك قراءة ممتعة ومفيدة 🌟";
+            welcomeMessage.classList.remove('hidden');
+        });
+
+        // 2. زر إضافي: تبديل لون الخلفية (الوضع الليلي / النهاري)
+        const themeBtn = document.getElementById('themeBtn');
+        themeBtn.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeBtn.textContent = "تبديل للوضع النهاري ☀️";
+            } else {
+                themeBtn.textContent = "تبديل للوضع الليلي 🌙";
+            }
+        });
+
+        // 3. زر إضافي: إظهار وإخفاء قسم الجدول
+        const toggleTableBtn = document.getElementById('toggleTableBtn');
+        const tableContainer = document.getElementById('tableContainer');
+
+        toggleTableBtn.addEventListener('click', function() {
+            tableContainer.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
